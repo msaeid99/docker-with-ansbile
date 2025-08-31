@@ -1,0 +1,36 @@
+---
+- name: Deploy Flask application with Docker Compose
+  hosts: docker_hosts
+  become: yes
+  tasks:
+    - name: Ensure Docker is installed
+      ansible.builtin.yum:
+        name: docker
+        state: present
+
+    - name: Start Docker service
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Install Docker Compose
+      ansible.builtin.get_url:
+        url: https://github.com/docker/compose/releases/download/1.29.2/docker-compose-Linux-x86_64
+        dest: /usr/local/bin/docker-compose
+        mode: 'u+x'
+
+    - name: Navigate to the project directory
+      ansible.builtin.shell:
+        cmd: cd /home/liveuser/docker_project/
+        chdir: /home/liveuser/docker_project/
+
+    - name: Build and start the Docker containers using Docker Compose
+      ansible.builtin.shell:
+        cmd: docker-compose up -d
+        chdir: /home/liveuser/docker_project/
+        
+    - name: Ensure Docker containers are running
+      ansible.builtin.command:
+        cmd: docker ps
+

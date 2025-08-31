@@ -1,0 +1,22 @@
+---
+- name: Install Docker on Fedora machines
+  hosts: docker_hosts
+  become: yes
+  tasks:
+    - name: Install required dependencies
+      raw: |
+        sudo dnf install -y dnf-plugins-core curl ca-certificates gnupg2
+
+    - name: Add Docker repository manually
+      raw: |
+        curl -fsSL https://download.docker.com/linux/fedora/docker-ce.repo | sudo tee /etc/yum.repos.d/docker-ce.repo
+
+    - name: Install Docker
+      raw: |
+        sudo dnf install -y docker-ce
+
+    - name: Start Docker service
+      raw: |
+        sudo systemctl start docker
+        sudo systemctl enable docker
+

@@ -1,0 +1,14 @@
+---
+- name: Copy flask docker app to Fedora machine
+  hosts: docker_hosts
+  become: yes
+  tasks:
+    - name: Synchronize flask docker app folder
+      synchronize:
+        src: /home/mahmoud/flask-docker-app/
+        dest: /home/liveuser/docker_project/
+        mode: push
+        recursive: yes
+        rsync_opts:
+          - "--rsync-path=rsync"
+
